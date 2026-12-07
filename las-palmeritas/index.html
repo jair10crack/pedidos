@@ -58,6 +58,7 @@ section h2{font-size:19px;font-weight:800;margin:20px 0 4px;letter-spacing:-.01e
 .campo input,.campo textarea{display:block;width:100%;margin-top:6px;padding:13px 14px;border:1.5px solid var(--linea);border-radius:12px;font:500 15px 'Plus Jakarta Sans',sans-serif;color:var(--tinta);background:#fff}
 .pagos{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .pagos label{padding:9px 14px;border:1.5px solid var(--linea);border-radius:999px;font-weight:700;font-size:14px;cursor:pointer}
+.idioma{position:absolute;right:14px;top:14px;z-index:2;display:flex;background:rgba(255,255,255,.92);border-radius:999px;padding:3px;box-shadow:0 2px 8px rgba(0,0,0,.15)}.idioma button{border:0;background:none;font:700 12.5px 'Plus Jakarta Sans',sans-serif;padding:6px 11px;border-radius:999px;color:var(--suave);cursor:pointer}.idioma button.on{background:var(--tinta);color:#fff}
 .pagos input:checked+label{border-color:var(--tinta);background:var(--tinta);color:#fff}
 .total{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 12px;font-size:15px}
 .total b{font-size:22px;font-weight:800}
@@ -77,7 +78,7 @@ section h2{font-size:19px;font-weight:800;margin:20px 0 4px;letter-spacing:-.01e
 </head>
 <body>
 <div class="app">
-  <header class="portada" id="portada"><div class="logo" id="logo"></div></header>
+  <header class="portada" id="portada"><div class="idioma" id="idioma" hidden><button type="button" data-l="en">EN</button><button type="button" data-l="es">ES</button></div><div class="logo" id="logo"></div></header>
   <div class="info">
     <h1 id="nombre"></h1>
     <p class="tipo" id="tipo"></p>
@@ -87,57 +88,75 @@ section h2{font-size:19px;font-weight:800;margin:20px 0 4px;letter-spacing:-.01e
   <main id="carta"></main>
   <p class="pie" id="pie"></p>
 </div>
-<div class="barra" id="barra" hidden><button type="button" id="ver"><span class="num" id="num"></span><span>Ver pedido</span><span id="sub"></span></button></div>
+<div class="barra" id="barra" hidden><button type="button" id="ver"><span class="num" id="num"></span><span data-t="ver">Ver pedido</span><span id="sub"></span></button></div>
 <div class="hoja" id="hoja">
   <div class="panel">
     <div class="asa"></div>
-    <h3>Tu pedido</h3>
+    <h3 data-t="tu">Tu pedido</h3>
     <div id="lineas"></div>
     <div class="modo" id="modos"></div>
-    <label class="campo">Nombre<input id="cliente" autocomplete="name" placeholder="¿A nombre de quién?"></label>
-    <label class="campo" id="campo-dir">Dirección y barrio<input id="dir" autocomplete="street-address" placeholder="Calle, número, barrio"></label>
-    <label class="campo">Indicaciones<textarea id="obs" rows="2" placeholder="Torre 2, apto 301, conjunto…"></textarea></label>
-    <div class="campo">¿Cómo pagas?<div class="pagos" id="pagos"></div></div>
-    <div class="total"><span id="tlabel">Total</span><b id="total"></b></div>
-    <a class="enviar" id="enviar" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+    <label class="campo"><span data-t="nombre">Nombre</span><input id="cliente" autocomplete="name" placeholder="¿A nombre de quién?"></label>
+    <label class="campo" id="campo-dir"><span data-t="dir">Dirección y barrio</span><input id="dir" autocomplete="street-address" placeholder="Calle, número, barrio"></label>
+    <label class="campo"><span data-t="ind">Indicaciones</span><textarea id="obs" rows="2" placeholder="Torre 2, apto 301, conjunto…"></textarea></label>
+    <div class="campo"><span data-t="pagas">¿Cómo pagas?</span><div class="pagos" id="pagos"></div></div>
+    <div class="total"><span id="tlabel"></span><b id="total"></b></div>
+    <a class="enviar" id="enviar" href="#" target="_blank" rel="noopener" data-t="enviar">Enviar pedido por WhatsApp</a>
     <p class="nota" id="nota"></p>
     <div id="vista" hidden>
       <p class="titulochat" id="tchat"></p>
-      <div class="chat"><div class="cab"><i id="mini"></i><span><span id="cabnom"></span><small>Pedido desde la página</small></span></div><div class="cuerpo"><div class="burbuja" id="burbuja"></div></div></div>
+      <div class="chat"><div class="cab"><i id="mini"></i><span><span id="cabnom"></span><small data-t="desde">Pedido desde la página</small></span></div><div class="cuerpo"><div class="burbuja" id="burbuja"></div></div></div>
     </div>
   </div>
 </div>
 <script>
-const N={"nombre": "Las Palmeritas", "tipo": "Restaurante · Cra 31 #32-26, Mejoras Públicas, Bucaramanga", "horario": "", "extras": ["Almuerzo corriente $16.000"], "color": "#15803d", "logo": "", "portada": "", "whatsapp": "573184342936", "demo": true, "pagos": ["Efectivo", "Nequi", "Transferencia"], "notaPh": "Principio (frijol, lentejas o yotas), sin ensalada…", "hoja": "https://docs.google.com/spreadsheets/d/1Vi5bimh5W9k5-NmB-O8CFBg1RAhFZc4VcINtVYo5idw/gviz/tq?tqx=out:csv&headers=1", "pie": "Página de muestra preparada para el Restaurante Las Palmeritas por Jair, estudiante de la UIS. El menú se cambia cada día desde una hoja de Google.", "carta": [{"categoria": "Almuerzo corriente", "notas": ["<b>Incluye:</b> Sopa de maíz tostado, arroz blanco, ensalada tradicional, puré de papa y jugo de guayaba.", "<b>Principio del día:</b> Frijol rojo, lentejas o guiso de yotas. Escríbalo en la observación del plato."], "platos": [{"nombre": "Carne asada chimichurri", "detalle": "", "precio": 16000, "foto": ""}, {"nombre": "Carne sudada", "detalle": "", "precio": 16000, "foto": ""}, {"nombre": "Pollo sudado", "detalle": "", "precio": 16000, "foto": ""}, {"nombre": "Pollo apanado", "detalle": "", "precio": 16000, "foto": ""}, {"nombre": "Pechuga BBQ", "detalle": "", "precio": 16000, "foto": ""}, {"nombre": "Cerdo asado", "detalle": "", "precio": 16000, "foto": ""}]}, {"categoria": "Especiales", "platos": [{"nombre": "Bagre en salsa", "detalle": "", "precio": 18000, "foto": ""}, {"nombre": "Mojarra frita", "detalle": "", "precio": 20000, "foto": ""}]}]};
+const N={"nombre": "Las Palmeritas", "tipo": "Restaurante · Cra 31 #32-26, Mejoras Públicas, Bucaramanga", "horario": "", "extras": ["Almuerzo corriente $16.000"], "color": "#15803d", "logo": "", "portada": "", "whatsapp": "573184342936", "demo": false, "pagos": ["Efectivo", "Nequi", "Transferencia"], "notaPh": "Principio del día, sin ensalada, sin sopa…", "hoja": "https://docs.google.com/spreadsheets/d/1Vi5bimh5W9k5-NmB-O8CFBg1RAhFZc4VcINtVYo5idw/gviz/tq?tqx=out:csv&headers=1", "pie": "Las Palmeritas · Cra 31 #32-26, Mejoras Públicas, Bucaramanga. Haga su pedido y le llega a nuestro WhatsApp.", "carta": [{"categoria": "Almuerzo corriente", "notas": ["<b>Incluye:</b> Sopa de maíz tostado, arroz blanco, ensalada tradicional, puré de papa y jugo de guayaba.", "<b>Principio del día:</b> Frijol rojo, lentejas o guiso de yotas. Escríbalo en la observación del plato."], "platos": [{"nombre": "Carne asada chimichurri", "detalle": "", "precio": 16000, "foto": ""}, {"nombre": "Carne sudada", "detalle": "", "precio": 16000, "foto": ""}, {"nombre": "Pollo sudado", "detalle": "", "precio": 16000, "foto": ""}, {"nombre": "Pollo apanado", "detalle": "", "precio": 16000, "foto": ""}, {"nombre": "Pechuga BBQ", "detalle": "", "precio": 16000, "foto": ""}, {"nombre": "Cerdo asado", "detalle": "", "precio": 16000, "foto": ""}]}, {"categoria": "Especiales", "platos": [{"nombre": "Bagre en salsa", "detalle": "", "precio": 18000, "foto": ""}, {"nombre": "Mojarra frita", "detalle": "", "precio": 20000, "foto": ""}]}], "hojaTexto": "https://docs.google.com/spreadsheets/d/1Vi5bimh5W9k5-NmB-O8CFBg1RAhFZc4VcINtVYo5idw/gviz/tq?tqx=out:csv&headers=0&sheet=Pegar&range=A1"};
 const $=id=>document.getElementById(id);
-const pesos=n=>'$'+n.toLocaleString('es-CO');
+const usd=N.moneda==='USD';
+const pesos=n=>usd?'$'+(Math.round(n*100)/100).toFixed(2):'$'+n.toLocaleString('es-CO');
+const T={es:{ver:'Ver pedido',tu:'Tu pedido',nombre:'Nombre',dir:N.dirLabel||'Dirección y barrio',ind:'Indicaciones',pagas:'¿Cómo pagas?',enviar:'Enviar pedido por WhatsApp',desde:'Pedido desde la página',phNom:'¿A nombre de quién?',phDir:N.dirPh||'Calle, número, barrio',phInd:N.indPh||'Torre 2, apto 301, conjunto…',phNota:N.notaPh||'Observación: sin queso, sin cebolla…',cargando:'Cargando la carta…',agotado:'Agotado',ambos:'Domicilio y para recoger',solo:'Domicilio',Domicilio:'Domicilio',Recoger:'Recoger',total:'Total',totalDom:'Total + domicilio',recoges:'Lo recoges en ',domNota:N.domicilio||'El valor del domicilio se confirma por WhatsApp.',confirma:' te confirma el total por WhatsApp.',nuevo:'Nuevo pedido',pago:'Pago',pRecoger:'Para recoger',pDom:'A domicilio',dDir:'Dirección',masDom:' + domicilio',cliente:'Cliente',asi:'Así le llega a ',agregar:'Agregar ',quitar:'Quitar uno',hora:'8:14 p. m.',pide:' · Pedidos'},
+en:{ver:'View order',tu:'Your order',nombre:'Name',dir:'Delivery address',ind:'Notes',pagas:'How will you pay?',enviar:'Send order on WhatsApp',desde:'Order from the menu page',phNom:'Name for the order',phDir:'Street, number, apt',phInd:'Gate code, apartment, building…',phNota:'Note: no cheese, no onions…',cargando:'Loading the menu…',agotado:'Sold out',ambos:'Delivery & pickup',solo:'Delivery',Domicilio:'Delivery',Recoger:'Pickup',total:'Total',totalDom:'Total + delivery',recoges:'Pick it up at ',domNota:N.domicilioEn||'Delivery fee is confirmed on WhatsApp.',confirma:' will confirm the total on WhatsApp.',nuevo:'New order',pago:'Payment',pRecoger:'Pickup',pDom:'Delivery',dDir:'Address',masDom:' + delivery',cliente:'Customer',asi:'What ',agregar:'Add ',quitar:'Remove one',hora:'8:14 PM',pide:' · Order online'}};
+const idiomas=N.idiomas||['es'];
+let L=N.idioma||idiomas[0];
+try{const nav=(navigator.language||'').slice(0,2);if(!N.idioma&&idiomas.indexOf(nav)>-1)L=nav}catch(e){}
+const t=k=>T[L][k];
+const tr=(o,c)=>L==='en'&&o[c+'_en']?o[c+'_en']:o[c];
+const tx=x=>L==='en'&&typeof x==='object'&&x?x.en:(typeof x==='object'&&x?x.es:x);
 const cant={},notas={};
 let platos=[];
-document.title=N.nombre+' · Pedidos';
 if(N.portada)$('portada').style.backgroundImage=`url(${N.portada})`;
 if(N.logo)$('logo').style.backgroundImage=`url(${N.logo})`;else $('logo').hidden=true;
 $('nombre').textContent=N.nombre;
-$('tipo').textContent=N.tipo||'';
-$('datos').innerHTML=[N.horario&&`<span class="abierto">● ${N.horario}</span>`,N.recoger?'<span>Domicilio y para recoger</span>':'<span>Domicilio</span>',...(N.extras||[]).map(x=>`<span>${x}</span>`)].filter(Boolean).join('');
-function boton(p,k){return p.agotado?'<span class="agot">Agotado</span>':`<span class="cant" id="q${k}" hidden></span><button class="mas" data-k="${k}" aria-label="Agregar ${p.nombre}">+</button>`}
+function textos(){
+document.documentElement.lang=L;document.title=N.nombre+t('pide');
+$('tipo').textContent=tx(N.tipo)||'';
+$('datos').innerHTML=[N.horario&&`<span class="abierto">● ${tx(N.horario)}</span>`,N.recoger?`<span>${t('ambos')}</span>`:`<span>${t('solo')}</span>`,...(N.extras||[]).map(x=>`<span>${tx(x)}</span>`)].filter(Boolean).join('');
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+$('cliente').placeholder=t('phNom');$('dir').placeholder=t('phDir');$('obs').placeholder=t('phInd');
+$('pie').textContent=tx(N.pie)||'';
+if(N.demo)$('tchat').textContent=L==='en'?'What '+N.nombre+' receives':'Así le llega a '+N.nombre;
+const mr=document.querySelector('input[name="modo"]:checked');const mv=mr?mr.value:'Domicilio';
+$('modos').innerHTML=N.recoger?['Domicilio','Recoger'].map((m,i)=>`<input type="radio" name="modo" id="m${i}" value="${m}"${m===mv?' checked':''}><label for="m${i}">${t(m)}</label>`).join(''):'';
+document.querySelectorAll('#idioma button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+}
+function boton(p,k){return p.agotado?`<span class="agot">${t('agotado')}</span>`:`<span class="cant" id="q${k}" hidden></span><button class="mas" data-k="${k}" aria-label="${t('agregar')}${tr(p,'nombre')}">+</button>`}
 function render(){
 platos=N.carta.flatMap((c,i)=>c.platos.map((p,j)=>({...p,k:i+'-'+j})));
-$('cats').innerHTML=N.carta.map((c,i)=>`<a href="#c${i}">${c.categoria}</a>`).join('');
-$('carta').innerHTML=N.carta.map((c,i)=>`<section id="c${i}"><h2>${c.categoria}</h2>${c.notas&&c.notas.length?`<p class="notacat">${c.notas.join('<br>')}</p>`:''}${c.platos.map((p,j)=>`<div class="plato${p.foto?'':' sinfoto'}${p.agotado?' agotado':''}"><div><div class="n">${p.nombre}</div>${p.detalle?`<div class="d">${p.detalle}</div>`:''}<div class="p">${pesos(p.precio)}</div></div>${p.foto?`<div class="foto" style="background-image:url(${p.foto})">${boton(p,i+'-'+j)}</div>`:`<div style="display:flex;gap:8px;align-items:center">${boton(p,i+'-'+j)}</div>`}</div>`).join('')}</section>`).join('');
+$('cats').innerHTML=N.carta.map((c,i)=>`<a href="#c${i}">${tr(c,'categoria')}</a>`).join('');
+$('carta').innerHTML=N.carta.map((c,i)=>`<section id="c${i}"><h2>${tr(c,'categoria')}</h2>${c.notas&&c.notas.length?`<p class="notacat">${(L==='en'&&c.notas_en?c.notas_en:c.notas).join('<br>')}</p>`:''}${c.platos.map((p,j)=>`<div class="plato${p.foto?'':' sinfoto'}${p.agotado?' agotado':''}"><div><div class="n">${tr(p,'nombre')}</div>${tr(p,'detalle')?`<div class="d">${tr(p,'detalle')}</div>`:''}<div class="p">${pesos(p.precio)}</div></div>${p.foto?`<div class="foto" style="background-image:url(${p.foto})">${boton(p,i+'-'+j)}</div>`:`<div style="display:flex;gap:8px;align-items:center">${boton(p,i+'-'+j)}</div>`}</div>`).join('')}</section>`).join('');
 }
-if(N.hoja)$('carta').innerHTML='<p class="cargando">Cargando la carta…</p>';else render();
-$('modos').innerHTML=N.recoger?['Domicilio','Recoger'].map((m,i)=>`<input type="radio" name="modo" id="m${i}" value="${m}"${i?'':' checked'}><label for="m${i}">${m}</label>`).join(''):'';
+textos();
+if(N.hoja||N.hojaTexto)$('carta').innerHTML=`<p class="cargando">${t('cargando')}</p>`;else render();
+if(idiomas.length>1){$('idioma').hidden=false;$('idioma').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.l===L)return;L=b.dataset.l;textos();if(platos.length)render();lineas();pintar();Object.keys(cant).forEach(k=>{const q=$('q'+k);if(q){q.hidden=!cant[k];q.textContent=cant[k]||''}})}}
 if(!N.recoger)$('modos').hidden=true;
 $('pagos').innerHTML=(N.pagos||['Efectivo','Nequi']).map((p,i)=>`<input type="radio" name="pago" id="p${i}" value="${p}"${i?'':' checked'}><label for="p${i}">${p}</label>`).join('');
-$('pie').textContent=N.pie||'';
-if(N.demo){$('vista').hidden=false;$('tchat').textContent='Así le llega a '+N.nombre}
+if(N.demo)$('vista').hidden=false;
 function lineas(){
   const el=platos.filter(p=>cant[p.k]>0);
-  $('lineas').innerHTML=el.map(p=>`<div class="linea"><span><button type="button" class="menos" data-k="${p.k}" aria-label="Quitar uno">−</button> ${cant[p.k]} × ${p.nombre}</span><b>${pesos(p.precio*cant[p.k])}</b></div><input class="notap" data-k="${p.k}" value="${(notas[p.k]||'').replace(/"/g,'&quot;')}" placeholder="${N.notaPh||'Observación: sin queso, sin cebolla…'}">`).join('');
+  $('lineas').innerHTML=el.map(p=>`<div class="linea"><span><button type="button" class="menos" data-k="${p.k}" aria-label="${t('quitar')}">−</button> ${cant[p.k]} × ${tr(p,'nombre')}</span><b>${pesos(p.precio*cant[p.k])}</b></div><input class="notap" data-k="${p.k}" value="${(notas[p.k]||'').replace(/"/g,'&quot;')}" placeholder="${t('phNota')}">`).join('');
 }
 function pintar(){
   const el=platos.filter(p=>cant[p.k]>0);
-  const total=el.reduce((s,p)=>s+p.precio*cant[p.k],0);
+  const total=Math.round(el.reduce((s,p)=>s+p.precio*cant[p.k],0)*100)/100;
   const u=el.reduce((s,p)=>s+cant[p.k],0);
   const conTotal=N.total!==false;
   platos.forEach(p=>{const q=$('q'+p.k);if(!q)return;q.hidden=!cant[p.k];q.textContent=cant[p.k]||''});
@@ -145,15 +164,15 @@ function pintar(){
   const mr=document.querySelector('input[name="modo"]:checked');const recoge=!!mr&&mr.value==='Recoger';
   $('campo-dir').hidden=recoge;
   $('total').parentNode.hidden=!conTotal;
-  $('total').textContent=pesos(total);$('tlabel').textContent=recoge?'Total':'Total + domicilio';
-  $('nota').textContent=recoge?'Lo recoges en '+N.recoger:conTotal?(N.domicilio||'El valor del domicilio se confirma por WhatsApp.'):`${N.nombre} te confirma el total por WhatsApp.`;
+  $('total').textContent=pesos(total);$('tlabel').textContent=recoge||N.sinDomicilio?t('total'):t('totalDom');
+  $('nota').textContent=recoge?t('recoges')+tx(N.recoger):conTotal?t('domNota'):N.nombre+t('confirma');
   const v=id=>$(id).value.trim();
   const pago=document.querySelector('input[name="pago"]:checked').value;
-  const items=el.flatMap(p=>[`${cant[p.k]} × ${p.nombre} — ${pesos(p.precio*cant[p.k])}`,...(notas[p.k]&&notas[p.k].trim()?[`   _${notas[p.k].trim()}_`]:[])]);
-  const txt=[`*Nuevo pedido · ${N.nombre}*`,'',...items,'',conTotal?`*Total: ${pesos(total)}*${recoge?'':' + domicilio'}`:'',`Pago: ${pago}`,recoge?'Para recoger':'A domicilio','',`Nombre: ${v('cliente')||'—'}`,recoge?'':`Dirección: ${v('dir')||'—'}`,v('obs')?`Indicaciones: ${v('obs')}`:''].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n').trim();
+  const items=el.flatMap(p=>[`${cant[p.k]} × ${tr(p,'nombre')} — ${pesos(p.precio*cant[p.k])}`,...(notas[p.k]&&notas[p.k].trim()?[`   _${notas[p.k].trim()}_`]:[])]);
+  const txt=[`*${t('nuevo')} · ${N.nombre}*`,'',...items,'',conTotal?`*${t('total')}: ${pesos(total)}*${recoge||N.sinDomicilio?'':t('masDom')}`:'',`${t('pago')}: ${pago}`,recoge?t('pRecoger'):t('pDom'),'',`${t('nombre')}: ${v('cliente')||'—'}`,recoge?'':`${t('dDir')}: ${v('dir')||'—'}`,v('obs')?`${t('ind')}: ${v('obs')}`:''].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n').trim();
   const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-  $('burbuja').innerHTML=esc(txt).replace(/\*([^*\n]+)\*/g,'<b>$1</b>').replace(/_([^_\n]+)_/g,'<i>$1</i>')+'<span class="h">8:14 p. m.</span>';
-  const cli=v('cliente')||'Cliente';$('cabnom').textContent=cli;$('mini').textContent=cli[0].toUpperCase();
+  $('burbuja').innerHTML=esc(txt).replace(/\*([^*\n]+)\*/g,'<b>$1</b>').replace(/_([^_\n]+)_/g,'<i>$1</i>')+`<span class="h">${t('hora')}</span>`;
+  const cli=v('cliente')||t('cliente');$('cabnom').textContent=cli;$('mini').textContent=cli[0].toUpperCase();
   $('enviar').href=`https://wa.me/${N.whatsapp||''}?text=`+encodeURIComponent(txt);
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.mas'),m=e.target.closest('.menos');if(b){cant[b.dataset.k]=(cant[b.dataset.k]||0)+1;lineas();pintar()}if(m){cant[m.dataset.k]--;if(!cant[m.dataset.k])delete notas[m.dataset.k];lineas();pintar();if(!Object.values(cant).some(x=>x>0))$('hoja').classList.remove('abierta')}});
@@ -163,11 +182,20 @@ $('hoja').onclick=e=>{if(e.target.id==='hoja')$('hoja').classList.remove('abiert
 document.addEventListener('input',pintar);document.addEventListener('change',pintar);
 lineas();pintar();
 function csv(t){const f=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'&&t[i+1]=='"'){c+='"';i++}else if(ch=='"')q=false;else c+=ch}else if(ch=='"')q=true;else if(ch==','){r.push(c);c=''}else if(ch=='\n'){r.push(c);f.push(r);r=[];c=''}else if(ch!='\r')c+=ch}if(c||r.length){r.push(c);f.push(r)}return f}
-function precioDe(x){x=String(x||'').trim().replace(/[$\s]/g,'').replace(/^(\d{4,})[.,]0+$/,'$1');if(/^\d{1,3}([.,]\d{1,2})?$/.test(x))return Math.round(parseFloat(x.replace(',','.'))*1000);return parseInt(x.replace(/\D/g,''),10)||0}
-if(N.hoja){const fotos={};N.carta.forEach(c=>c.platos.forEach(p=>{if(p.foto)fotos[p.nombre.toLowerCase()]=p.foto}));
+function precioDe(x){if(usd)return Math.round((parseFloat(String(x||'').replace(/[$\s]/g,'').replace(',','.'))||0)*100)/100;x=String(x||'').trim().replace(/[$\s]/g,'').replace(/^(\d{4,})[.,]0+$/,'$1');if(/^\d{1,3}([.,]\d{1,2})?$/.test(x))return Math.round(parseFloat(x.replace(',','.'))*1000);return parseInt(x.replace(/\D/g,''),10)||0}
+
+function menuDeTexto(t){const sin=x=>x.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);const L=t.split(/\r?\n/).map(l=>l.replace(/^[\s•*·.!\-–_]+/,'').replace(/[\s•*]+$/,'').replace(/\s+/g,' ').trim()).filter(Boolean);let sec='',valor=0;const prot=[],esp=[],pri=[],aco=[];
+const num=x=>{const n=parseInt(String(x).replace(/\D/g,''),10)||0;return n&&n<1000?n*1000:n};
+L.forEach(l=>{const k=sin(l);if(/^menu\b/.test(k))return;if(/^proteina/.test(k)){sec='p';return}if(/^especial/.test(k)){sec='e';return}if(/^principio/.test(k)){sec='r';return}if(/^(acompan|incluye)/.test(k)){sec='a';return}if(/^valor\b/.test(k)){valor=num((l.match(/\d[\d.,]*/)||[''])[0]);return}
+if(sec==='p')prot.push(cap(l));else if(sec==='e'){const m=l.match(/^(.*?)[\s:]*\$\s*([\d.,]+)/);if(m&&m[1].trim())esp.push({nombre:cap(m[1].replace(/[:\s]+$/,'').trim()),detalle:'',precio:num(m[2]),foto:''})}else if(sec==='r')pri.push(l.toLowerCase());else if(sec==='a')aco.push(l.toLowerCase())});
+if(!prot.length&&!esp.length)return null;const v=valor||N.valorCorriente||16000;const c=[];
+if(prot.length)c.push({categoria:N.catCorriente||'Almuerzo corriente',notas:[aco.length?'<b>Incluye:</b> '+cap(aco.join(', ').replace(/, ([^,]*)$/,' y $1'))+'.':'',pri.length?'<b>Principio del día:</b> '+cap(pri.join(', ').replace(/, ([^,]*)$/,' o $1'))+'. Escríbalo en la observación del plato.':''].filter(Boolean),platos:prot.map(n=>({nombre:n,detalle:'',precio:v,foto:''}))});
+if(esp.length)c.push({categoria:'Especiales',notas:[],platos:esp});return c}
+function cargarHoja(){const fotos={};N.carta.forEach(c=>c.platos.forEach(p=>{if(p.foto)fotos[p.nombre.toLowerCase()]=p.foto}));
 let listo=false;const respaldo=()=>{if(listo)return;listo=true;render();lineas();pintar()};
 const ctl=window.AbortController?new AbortController():null;setTimeout(()=>{if(ctl)ctl.abort();respaldo()},6000);
 fetch(N.hoja+(N.hoja.indexOf('?')>-1?'&':'?')+'_='+Date.now(),ctl?{signal:ctl.signal}:{}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{if(listo)return;const cats=[];csv(t).slice(1).forEach(f=>{let cat=(f[0]||'').trim()||'Carta',nom=(f[1]||'').trim(),det=(f[2]||'').trim(),disp=(f[4]||'').trim();const precio=precioDe(f[3]);const esNota=/^nota$/i.test(disp);if(!esNota&&(!nom||!(precio>0)))return;let g=cats.filter(x=>x.categoria==cat)[0];if(!g)cats.push(g={categoria:cat,platos:[],notas:[]});if(esNota){const t=[nom,det].filter(Boolean).map(x=>x.replace(/</g,'&lt;'));if(t.length)g.notas.push(t.length>1?`<b>${t[0]}:</b> ${t[1]}`:t[0]);return}g.platos.push({nombre:nom,detalle:det,precio:precio,foto:fotos[nom.toLowerCase()]||'',agotado:/^(no|agotad[oa])$/i.test(disp)})});const llenas=cats.filter(c=>c.platos.length);if(llenas.length)N.carta=llenas;respaldo()}).catch(respaldo)}
+if(N.hojaTexto){let hecho=false;const cae=()=>{if(hecho)return;hecho=true;if(N.hoja)cargarHoja();else{render();lineas();pintar()}};setTimeout(cae,6000);fetch(N.hojaTexto+'&_='+Date.now()).then(r=>r.ok?r.text():Promise.reject()).then(t=>{if(hecho)return;const txt=csv(t).map(f=>f[0]||'').join('\n');const c=menuDeTexto(txt);if(c){hecho=true;N.carta=c;render();lineas();pintar()}else cae()}).catch(cae)}else if(N.hoja)cargarHoja();
 </script>
 </body>
 </html>
