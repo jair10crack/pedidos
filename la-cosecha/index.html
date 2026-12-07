@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Cosecha Típica · Pedidos por WhatsApp</title>
+<meta property="og:title" content="La Cosecha Típica · Pedidos por WhatsApp">
+<meta property="og:description" content="Escoja de la carta y el pedido llega completo a WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--marca:#c1121f;--tinta:#14110f;--suave:#6f6a64;--linea:#ece9e4;--fondo:#ffffff;--gris:#f6f4f1;--wa:#1faa59}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--fondo);color:var(--tinta);font:15px/1.45 'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block}
+.app{max-width:560px;margin:0 auto;padding-bottom:110px}
+.portada{position:relative;height:190px;background:var(--marca) center/cover no-repeat}
+.portada::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.35))}
+.logo{position:absolute;left:18px;bottom:-34px;width:78px;height:78px;border-radius:50%;border:4px solid #fff;background:#fff center/cover no-repeat;box-shadow:0 6px 18px rgba(0,0,0,.18);z-index:1}
+.info{padding:44px 18px 6px}
+.info h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.info .tipo{margin:4px 0 12px;color:var(--suave);font-size:14px}
+.datos{display:flex;flex-wrap:wrap;gap:8px}
+.datos span{font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:999px;background:var(--gris)}
+.datos .abierto{color:#137a3b;background:#e9f7ee}
+.agotado{opacity:.45}.notacat{margin:-4px 0 10px;padding:10px 12px;border-radius:12px;background:#f6f3ee;color:var(--tinta);font-size:13.5px;line-height:1.45}.cargando{padding:40px 18px;color:var(--suave);text-align:center}.agot{font-size:12px;font-weight:700;color:#b91c1c;white-space:nowrap}
+.cats{position:sticky;top:0;z-index:5;display:flex;gap:22px;overflow-x:auto;padding:14px 18px 0;background:#fff;border-bottom:1px solid var(--linea);scrollbar-width:none;margin-top:16px}
+.cats a{flex:0 0 auto;padding-bottom:12px;color:var(--suave);font-weight:700;font-size:14px;text-decoration:none;border-bottom:3px solid transparent}
+.cats a:first-child{color:var(--tinta);border-color:var(--marca)}
+section{padding:6px 18px 4px}
+section h2{font-size:19px;font-weight:800;margin:20px 0 4px;letter-spacing:-.01em}
+.plato{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:14px;padding:16px 0;border-bottom:1px solid var(--linea)}
+.plato.sinfoto{grid-template-columns:minmax(0,1fr) auto}
+.plato .n{font-weight:700;font-size:15.5px}
+.plato .d{color:var(--suave);font-size:13px;margin:3px 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.plato .p{font-weight:700;font-size:15px}
+.foto{position:relative;width:108px;height:108px;border-radius:14px;background:var(--gris) center/cover no-repeat}
+.mas{position:absolute;right:-6px;bottom:-6px;width:36px;height:36px;border-radius:50%;border:0;background:#fff;color:var(--marca);font:800 22px/1 'Plus Jakarta Sans',sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.18);cursor:pointer}
+.sinfoto .mas{position:static;align-self:center}
+.cant{position:absolute;left:-6px;top:-6px;min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:var(--marca);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.sinfoto .cant{position:static}
+.barra{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,255,255,0),#fff 35%);z-index:6}
+.barra button{display:flex;width:100%;max-width:528px;margin:0 auto;align-items:center;justify-content:space-between;gap:10px;border:0;border-radius:16px;padding:16px 18px;background:var(--marca);color:#fff;font:700 16px 'Plus Jakarta Sans',sans-serif;box-shadow:0 10px 24px rgba(0,0,0,.18);cursor:pointer}
+.barra .num{background:rgba(255,255,255,.22);border-radius:8px;padding:2px 9px}
+.hoja{position:fixed;top:0;right:0;bottom:0;left:0;z-index:10;display:none;background:rgba(20,17,15,.45)}
+.hoja.abierta{display:block}
+.panel{position:absolute;left:0;right:0;bottom:0;max-height:94vh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:10px 18px 24px;max-width:560px;margin:0 auto}
+.panel .asa{width:40px;height:5px;border-radius:9px;background:#ddd;margin:2px auto 12px}
+.panel h3{margin:0 0 10px;font-size:20px;font-weight:800}
+.linea{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--linea);font-size:14.5px}
+.linea b{font-weight:700}
+.modo{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--gris);padding:5px;border-radius:14px;margin:16px 0 6px}
+.modo label{text-align:center;padding:10px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;color:var(--suave)}
+.modo input,.pagos input{position:absolute;opacity:0;pointer-events:none}
+.modo input:checked+label{background:#fff;color:var(--tinta);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.campo{display:block;margin-top:12px;font-size:12.5px;font-weight:700;color:var(--suave)}
+.campo input,.campo textarea{display:block;width:100%;margin-top:6px;padding:13px 14px;border:1.5px solid var(--linea);border-radius:12px;font:500 15px 'Plus Jakarta Sans',sans-serif;color:var(--tinta);background:#fff}
+.pagos{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pagos label{padding:9px 14px;border:1.5px solid var(--linea);border-radius:999px;font-weight:700;font-size:14px;cursor:pointer}
+.idioma{position:absolute;right:14px;top:14px;z-index:2;display:flex;background:rgba(255,255,255,.92);border-radius:999px;padding:3px;box-shadow:0 2px 8px rgba(0,0,0,.15)}.idioma button{border:0;background:none;font:700 12.5px 'Plus Jakarta Sans',sans-serif;padding:6px 11px;border-radius:999px;color:var(--suave);cursor:pointer}.idioma button.on{background:var(--tinta);color:#fff}
+.pagos input:checked+label{border-color:var(--tinta);background:var(--tinta);color:#fff}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 12px;font-size:15px}
+.total b{font-size:22px;font-weight:800}
+.enviar{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:16px;padding:16px;background:var(--wa);color:#fff;font:800 16px 'Plus Jakarta Sans',sans-serif;text-decoration:none}
+.nota{color:var(--suave);font-size:12.5px;text-align:center;margin-top:10px}
+.chat{margin-top:22px;border-radius:16px;overflow:hidden;border:1px solid var(--linea)}
+.chat .cab{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#075e54;color:#fff;font-weight:700;font-size:14px}
+.chat .cab i{width:30px;height:30px;border-radius:50%;background:#dfe5e7;color:#54656f;display:grid;place-items:center;font-style:normal;font-size:13px}
+.chat .cab small{display:block;font-weight:500;font-size:11.5px;opacity:.8}
+.chat .cuerpo{padding:14px 12px 16px;background:#efe7dd}
+.burbuja{max-width:90%;background:#fff;border-radius:2px 10px 10px 10px;padding:9px 11px;font-size:13.5px;white-space:pre-wrap;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.burbuja .h{display:block;text-align:right;font-size:11px;color:#8696a0;margin-top:4px}
+.titulochat{font-size:12.5px;font-weight:700;color:var(--suave);margin:20px 0 8px;text-transform:uppercase;letter-spacing:.06em}
+.pie{color:#a8a29c;font-size:11.5px;text-align:center;padding:26px 18px 0}
+.notap{width:100%;box-sizing:border-box;margin:2px 0 10px;padding:8px 10px;border:1px solid #e5e2dc;border-radius:10px;font:inherit;font-size:14px;background:#faf9f7}.menos{border:0;background:#f1efeb;border-radius:50%;width:24px;height:24px;font-size:16px;line-height:1;cursor:pointer;margin-right:4px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="portada" id="portada"><div class="idioma" id="idioma" hidden><button type="button" data-l="en">EN</button><button type="button" data-l="es">ES</button></div><div class="logo" id="logo"></div></header>
+  <div class="info">
+    <h1 id="nombre"></h1>
+    <p class="tipo" id="tipo"></p>
+    <div class="datos" id="datos"></div>
+  </div>
+  <nav class="cats" id="cats"></nav>
+  <main id="carta"></main>
+  <p class="pie" id="pie"></p>
+</div>
+<div class="barra" id="barra" hidden><button type="button" id="ver"><span class="num" id="num"></span><span data-t="ver">Ver pedido</span><span id="sub"></span></button></div>
+<div class="hoja" id="hoja">
+  <div class="panel">
+    <div class="asa"></div>
+    <h3 data-t="tu">Tu pedido</h3>
+    <div id="lineas"></div>
+    <div class="modo" id="modos"></div>
+    <label class="campo"><span data-t="nombre">Nombre</span><input id="cliente" autocomplete="name" placeholder="¿A nombre de quién?"></label>
+    <label class="campo" id="campo-dir"><span data-t="dir">Dirección y barrio</span><input id="dir" autocomplete="street-address" placeholder="Calle, número, barrio"></label>
+    <label class="campo"><span data-t="ind">Indicaciones</span><textarea id="obs" rows="2" placeholder="Torre 2, apto 301, conjunto…"></textarea></label>
+    <div class="campo"><span data-t="pagas">¿Cómo pagas?</span><div class="pagos" id="pagos"></div></div>
+    <div class="total"><span id="tlabel"></span><b id="total"></b></div>
+    <a class="enviar" id="enviar" href="#" target="_blank" rel="noopener" data-t="enviar">Enviar pedido por WhatsApp</a>
+    <p class="nota" id="nota"></p>
+    <div id="vista" hidden>
+      <p class="titulochat" id="tchat"></p>
+      <div class="chat"><div class="cab"><i id="mini"></i><span><span id="cabnom"></span><small data-t="desde">Pedido desde la página</small></span></div><div class="cuerpo"><div class="burbuja" id="burbuja"></div></div></div>
+    </div>
+  </div>
+</div>
+<script>
+const N={"nombre": "La Cosecha Típica", "tipo": "Comida típica y criolla · Cl 22 #22-16, San Francisco, Bucaramanga", "horario": "", "extras": ["Almuerzos desde $17.000", "Icopor $1.500 c/u"], "color": "#c1121f", "logo": "", "portada": "", "whatsapp": "573152674238", "demo": true, "pagos": ["Efectivo", "Nequi", "Transferencia"], "notaPh": "Crema o fríjol, sin ensalada…", "domicilio": "Domicilio a bajo costo; el valor se confirma por WhatsApp.", "hoja": "https://docs.google.com/spreadsheets/d/1X_BNReYOVqiBzCNWKR0Qd9H3UJrLjOg02E6U1OjYjQM/gviz/tq?tqx=out:csv&headers=1", "pie": "Página de muestra preparada para el Restaurante La Cosecha Típica por Jair, estudiante de la UIS. El menú se cambia cada día desde una hoja de Google.", "carta": [{"categoria": "Almuerzos caseros y ejecutivos", "platos": [{"nombre": "Pernil español", "detalle": "", "precio": 17000, "foto": ""}, {"nombre": "Carne asada", "detalle": "", "precio": 18000, "foto": ""}, {"nombre": "Alitas broaster", "detalle": "", "precio": 17000, "foto": ""}, {"nombre": "Lomo de cerdo BBQ", "detalle": "", "precio": 17000, "foto": ""}, {"nombre": "Róbalo a la criolla", "detalle": "", "precio": 17000, "foto": ""}, {"nombre": "Pechuga a la plancha", "detalle": "", "precio": 18000, "foto": ""}, {"nombre": "Trucha al ajillo", "detalle": "", "precio": 21000, "foto": ""}, {"nombre": "Piquete típico", "detalle": "Carne, chorizo, rellena, yuca y ensalada.", "precio": 21000, "foto": ""}], "notas": ["<b>Incluye:</b> Crema de pollo, fríjol blanco o guiso de habichuelas, croqueta de yuca, ensalada tropical y bebida.", "<b>Especiales:</b> Chatas asadas, costillitas BBQ, mojarra frita, sobrebarriga, cabrito con pepitoria, oreada, parrillada mixta y pechuga caprese. Precio y pedido por WhatsApp."]}]};
+const $=id=>document.getElementById(id);
+const usd=N.moneda==='USD';
+const pesos=n=>usd?'$'+(Math.round(n*100)/100).toFixed(2):'$'+n.toLocaleString('es-CO');
+const T={es:{ver:'Ver pedido',tu:'Tu pedido',nombre:'Nombre',dir:N.dirLabel||'Dirección y barrio',ind:'Indicaciones',pagas:'¿Cómo pagas?',enviar:'Enviar pedido por WhatsApp',desde:'Pedido desde la página',phNom:'¿A nombre de quién?',phDir:N.dirPh||'Calle, número, barrio',phInd:N.indPh||'Torre 2, apto 301, conjunto…',phNota:N.notaPh||'Observación: sin queso, sin cebolla…',cargando:'Cargando la carta…',agotado:'Agotado',ambos:'Domicilio y para recoger',solo:'Domicilio',Domicilio:'Domicilio',Recoger:'Recoger',total:'Total',totalDom:'Total + domicilio',recoges:'Lo recoges en ',domNota:N.domicilio||'El valor del domicilio se confirma por WhatsApp.',confirma:' te confirma el total por WhatsApp.',nuevo:'Nuevo pedido',pago:'Pago',pRecoger:'Para recoger',pDom:'A domicilio',dDir:'Dirección',masDom:' + domicilio',cliente:'Cliente',asi:'Así le llega a ',agregar:'Agregar ',quitar:'Quitar uno',hora:'8:14 p. m.',pide:' · Pedidos'},
+en:{ver:'View order',tu:'Your order',nombre:'Name',dir:'Delivery address',ind:'Notes',pagas:'How will you pay?',enviar:'Send order on WhatsApp',desde:'Order from the menu page',phNom:'Name for the order',phDir:'Street, number, apt',phInd:'Gate code, apartment, building…',phNota:'Note: no cheese, no onions…',cargando:'Loading the menu…',agotado:'Sold out',ambos:'Delivery & pickup',solo:'Delivery',Domicilio:'Delivery',Recoger:'Pickup',total:'Total',totalDom:'Total + delivery',recoges:'Pick it up at ',domNota:N.domicilioEn||'Delivery fee is confirmed on WhatsApp.',confirma:' will confirm the total on WhatsApp.',nuevo:'New order',pago:'Payment',pRecoger:'Pickup',pDom:'Delivery',dDir:'Address',masDom:' + delivery',cliente:'Customer',asi:'What ',agregar:'Add ',quitar:'Remove one',hora:'8:14 PM',pide:' · Order online'}};
+const idiomas=N.idiomas||['es'];
+let L=N.idioma||idiomas[0];
+try{const nav=(navigator.language||'').slice(0,2);if(!N.idioma&&idiomas.indexOf(nav)>-1)L=nav}catch(e){}
+const t=k=>T[L][k];
+const tr=(o,c)=>L==='en'&&o[c+'_en']?o[c+'_en']:o[c];
+const tx=x=>L==='en'&&typeof x==='object'&&x?x.en:(typeof x==='object'&&x?x.es:x);
+const cant={},notas={};
+let platos=[];
+if(N.portada)$('portada').style.backgroundImage=`url(${N.portada})`;
+if(N.logo)$('logo').style.backgroundImage=`url(${N.logo})`;else $('logo').hidden=true;
+$('nombre').textContent=N.nombre;
+function textos(){
+document.documentElement.lang=L;document.title=N.nombre+t('pide');
+$('tipo').textContent=tx(N.tipo)||'';
+$('datos').innerHTML=[N.horario&&`<span class="abierto">● ${tx(N.horario)}</span>`,N.recoger?`<span>${t('ambos')}</span>`:`<span>${t('solo')}</span>`,...(N.extras||[]).map(x=>`<span>${tx(x)}</span>`)].filter(Boolean).join('');
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+$('cliente').placeholder=t('phNom');$('dir').placeholder=t('phDir');$('obs').placeholder=t('phInd');
+$('pie').textContent=tx(N.pie)||'';
+if(N.demo)$('tchat').textContent=L==='en'?'What '+N.nombre+' receives':'Así le llega a '+N.nombre;
+const mr=document.querySelector('input[name="modo"]:checked');const mv=mr?mr.value:'Domicilio';
+$('modos').innerHTML=N.recoger?['Domicilio','Recoger'].map((m,i)=>`<input type="radio" name="modo" id="m${i}" value="${m}"${m===mv?' checked':''}><label for="m${i}">${t(m)}</label>`).join(''):'';
+document.querySelectorAll('#idioma button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+}
+function boton(p,k){return p.agotado?`<span class="agot">${t('agotado')}</span>`:`<span class="cant" id="q${k}" hidden></span><button class="mas" data-k="${k}" aria-label="${t('agregar')}${tr(p,'nombre')}">+</button>`}
+function render(){
+platos=N.carta.flatMap((c,i)=>c.platos.map((p,j)=>({...p,k:i+'-'+j})));
+$('cats').innerHTML=N.carta.map((c,i)=>`<a href="#c${i}">${tr(c,'categoria')}</a>`).join('');
+$('carta').innerHTML=N.carta.map((c,i)=>`<section id="c${i}"><h2>${tr(c,'categoria')}</h2>${c.notas&&c.notas.length?`<p class="notacat">${(L==='en'&&c.notas_en?c.notas_en:c.notas).join('<br>')}</p>`:''}${c.platos.map((p,j)=>`<div class="plato${p.foto?'':' sinfoto'}${p.agotado?' agotado':''}"><div><div class="n">${tr(p,'nombre')}</div>${tr(p,'detalle')?`<div class="d">${tr(p,'detalle')}</div>`:''}<div class="p">${pesos(p.precio)}</div></div>${p.foto?`<div class="foto" style="background-image:url(${p.foto})">${boton(p,i+'-'+j)}</div>`:`<div style="display:flex;gap:8px;align-items:center">${boton(p,i+'-'+j)}</div>`}</div>`).join('')}</section>`).join('');
+}
+textos();
+if(N.hoja||N.hojaTexto)$('carta').innerHTML=`<p class="cargando">${t('cargando')}</p>`;else render();
+if(idiomas.length>1){$('idioma').hidden=false;$('idioma').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.l===L)return;L=b.dataset.l;textos();if(platos.length)render();lineas();pintar();Object.keys(cant).forEach(k=>{const q=$('q'+k);if(q){q.hidden=!cant[k];q.textContent=cant[k]||''}})}}
+if(!N.recoger)$('modos').hidden=true;
+$('pagos').innerHTML=(N.pagos||['Efectivo','Nequi']).map((p,i)=>`<input type="radio" name="pago" id="p${i}" value="${p}"${i?'':' checked'}><label for="p${i}">${p}</label>`).join('');
+if(N.demo)$('vista').hidden=false;
+function lineas(){
+  const el=platos.filter(p=>cant[p.k]>0);
+  $('lineas').innerHTML=el.map(p=>`<div class="linea"><span><button type="button" class="menos" data-k="${p.k}" aria-label="${t('quitar')}">−</button> ${cant[p.k]} × ${tr(p,'nombre')}</span><b>${pesos(p.precio*cant[p.k])}</b></div><input class="notap" data-k="${p.k}" value="${(notas[p.k]||'').replace(/"/g,'&quot;')}" placeholder="${t('phNota')}">`).join('');
+}
+function pintar(){
+  const el=platos.filter(p=>cant[p.k]>0);
+  const total=Math.round(el.reduce((s,p)=>s+p.precio*cant[p.k],0)*100)/100;
+  const u=el.reduce((s,p)=>s+cant[p.k],0);
+  const conTotal=N.total!==false;
+  platos.forEach(p=>{const q=$('q'+p.k);if(!q)return;q.hidden=!cant[p.k];q.textContent=cant[p.k]||''});
+  $('barra').hidden=!u;$('num').textContent=u;$('sub').textContent=conTotal?pesos(total):'';
+  const mr=document.querySelector('input[name="modo"]:checked');const recoge=!!mr&&mr.value==='Recoger';
+  $('campo-dir').hidden=recoge;
+  $('total').parentNode.hidden=!conTotal;
+  $('total').textContent=pesos(total);$('tlabel').textContent=recoge||N.sinDomicilio?t('total'):t('totalDom');
+  $('nota').textContent=recoge?t('recoges')+tx(N.recoger):conTotal?t('domNota'):N.nombre+t('confirma');
+  const v=id=>$(id).value.trim();
+  const pago=document.querySelector('input[name="pago"]:checked').value;
+  const items=el.flatMap(p=>[`${cant[p.k]} × ${tr(p,'nombre')} — ${pesos(p.precio*cant[p.k])}`,...(notas[p.k]&&notas[p.k].trim()?[`   _${notas[p.k].trim()}_`]:[])]);
+  const txt=[`*${t('nuevo')} · ${N.nombre}*`,'',...items,'',conTotal?`*${t('total')}: ${pesos(total)}*${recoge||N.sinDomicilio?'':t('masDom')}`:'',`${t('pago')}: ${pago}`,recoge?t('pRecoger'):t('pDom'),'',`${t('nombre')}: ${v('cliente')||'—'}`,recoge?'':`${t('dDir')}: ${v('dir')||'—'}`,v('obs')?`${t('ind')}: ${v('obs')}`:''].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n').trim();
+  const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  $('burbuja').innerHTML=esc(txt).replace(/\*([^*\n]+)\*/g,'<b>$1</b>').replace(/_([^_\n]+)_/g,'<i>$1</i>')+`<span class="h">${t('hora')}</span>`;
+  const cli=v('cliente')||t('cliente');$('cabnom').textContent=cli;$('mini').textContent=cli[0].toUpperCase();
+  $('enviar').href=`https://wa.me/${N.whatsapp||''}?text=`+encodeURIComponent(txt);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.mas'),m=e.target.closest('.menos');if(b){cant[b.dataset.k]=(cant[b.dataset.k]||0)+1;lineas();pintar()}if(m){cant[m.dataset.k]--;if(!cant[m.dataset.k])delete notas[m.dataset.k];lineas();pintar();if(!Object.values(cant).some(x=>x>0))$('hoja').classList.remove('abierta')}});
+document.addEventListener('input',e=>{if(e.target.classList.contains('notap'))notas[e.target.dataset.k]=e.target.value});
+$('ver').onclick=()=>$('hoja').classList.add('abierta');
+$('hoja').onclick=e=>{if(e.target.id==='hoja')$('hoja').classList.remove('abierta')};
+document.addEventListener('input',pintar);document.addEventListener('change',pintar);
+lineas();pintar();
+function csv(t){const f=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'&&t[i+1]=='"'){c+='"';i++}else if(ch=='"')q=false;else c+=ch}else if(ch=='"')q=true;else if(ch==','){r.push(c);c=''}else if(ch=='\n'){r.push(c);f.push(r);r=[];c=''}else if(ch!='\r')c+=ch}if(c||r.length){r.push(c);f.push(r)}return f}
+function precioDe(x){if(usd)return Math.round((parseFloat(String(x||'').replace(/[$\s]/g,'').replace(',','.'))||0)*100)/100;x=String(x||'').trim().replace(/[$\s]/g,'').replace(/^(\d{4,})[.,]0+$/,'$1');if(/^\d{1,3}([.,]\d{1,2})?$/.test(x))return Math.round(parseFloat(x.replace(',','.'))*1000);return parseInt(x.replace(/\D/g,''),10)||0}
+
+function menuDeTexto(t){const sin=x=>x.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);const L=t.split(/\r?\n/).map(l=>l.replace(/^[\s•*·.!\-–_]+/,'').replace(/[\s•*]+$/,'').replace(/\s+/g,' ').trim()).filter(Boolean);let sec='',valor=0;const prot=[],esp=[],pri=[],aco=[];
+const num=x=>{const n=parseInt(String(x).replace(/\D/g,''),10)||0;return n&&n<1000?n*1000:n};
+L.forEach(l=>{const k=sin(l);if(/^menu\b/.test(k))return;if(/^proteina/.test(k)){sec='p';return}if(/^especial/.test(k)){sec='e';return}if(/^principio/.test(k)){sec='r';return}if(/^(acompan|incluye)/.test(k)){sec='a';return}if(/^valor\b/.test(k)){valor=num((l.match(/\d[\d.,]*/)||[''])[0]);return}
+if(sec==='p')prot.push(cap(l));else if(sec==='e'){const m=l.match(/^(.*?)[\s:]*\$\s*([\d.,]+)/);if(m&&m[1].trim())esp.push({nombre:cap(m[1].replace(/[:\s]+$/,'').trim()),detalle:'',precio:num(m[2]),foto:''})}else if(sec==='r')pri.push(l.toLowerCase());else if(sec==='a')aco.push(l.toLowerCase())});
+if(!prot.length&&!esp.length)return null;const v=valor||N.valorCorriente||16000;const c=[];
+if(prot.length)c.push({categoria:N.catCorriente||'Almuerzo corriente',notas:[aco.length?'<b>Incluye:</b> '+cap(aco.join(', ').replace(/, ([^,]*)$/,' y $1'))+'.':'',pri.length?'<b>Principio del día:</b> '+cap(pri.join(', ').replace(/, ([^,]*)$/,' o $1'))+'. Escríbalo en la observación del plato.':''].filter(Boolean),platos:prot.map(n=>({nombre:n,detalle:'',precio:v,foto:''}))});
+if(esp.length)c.push({categoria:'Especiales',notas:[],platos:esp});return c}
+function cargarHoja(){const fotos={};N.carta.forEach(c=>c.platos.forEach(p=>{if(p.foto)fotos[p.nombre.toLowerCase()]=p.foto}));
+let listo=false;const respaldo=()=>{if(listo)return;listo=true;render();lineas();pintar()};
+const ctl=window.AbortController?new AbortController():null;setTimeout(()=>{if(ctl)ctl.abort();respaldo()},6000);
+fetch(N.hoja+(N.hoja.indexOf('?')>-1?'&':'?')+'_='+Date.now(),ctl?{signal:ctl.signal}:{}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{if(listo)return;const cats=[];csv(t).slice(1).forEach(f=>{let cat=(f[0]||'').trim()||'Carta',nom=(f[1]||'').trim(),det=(f[2]||'').trim(),disp=(f[4]||'').trim();const precio=precioDe(f[3]);const esNota=/^nota$/i.test(disp);if(!esNota&&(!nom||!(precio>0)))return;let g=cats.filter(x=>x.categoria==cat)[0];if(!g)cats.push(g={categoria:cat,platos:[],notas:[]});if(esNota){const t=[nom,det].filter(Boolean).map(x=>x.replace(/</g,'&lt;'));if(t.length)g.notas.push(t.length>1?`<b>${t[0]}:</b> ${t[1]}`:t[0]);return}g.platos.push({nombre:nom,detalle:det,precio:precio,foto:fotos[nom.toLowerCase()]||'',agotado:/^(no|agotad[oa])$/i.test(disp)})});const llenas=cats.filter(c=>c.platos.length);if(llenas.length)N.carta=llenas;respaldo()}).catch(respaldo)}
+if(N.hojaTexto){let hecho=false;const cae=()=>{if(hecho)return;hecho=true;if(N.hoja)cargarHoja();else{render();lineas();pintar()}};setTimeout(cae,6000);fetch(N.hojaTexto+'&_='+Date.now()).then(r=>r.ok?r.text():Promise.reject()).then(t=>{if(hecho)return;const txt=csv(t).map(f=>f[0]||'').join('\n');const c=menuDeTexto(txt);if(c){hecho=true;N.carta=c;render();lineas();pintar()}else cae()}).catch(cae)}else if(N.hoja)cargarHoja();
+</script>
+</body>
+</html>
